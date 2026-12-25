@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101c">
+  <meta name="description" content="Understand your emotions, track your moods and find thoughtful Quranic reminders.">
+  <title>Daily Mood Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h2>moodly<span>.</span></h2>
+          <p>Your emotional space</p>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <p class="nav-label">MENU</p>
+
+        <button class="nav-link active" data-page="dashboard">
+          <span>⌂</span> Dashboard
+        </button>
+
+        <button class="nav-link" data-page="journal">
+          <span>✎</span> Mood Journal
+        </button>
+
+        <button class="nav-link" data-page="history">
+          <span>◷</span> Mood History
+        </button>
+
+        <button class="nav-link" data-page="analytics">
+          <span>▥</span> Analytics
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="sidebar-reminder">
+          <span>🤍</span>
+          <p>Every emotion deserves to be understood.</p>
+        </div>
+
+        <p class="sidebar-footer">Made with care © 2026</p>
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+
+        <div>
+          <p class="topbar-date" id="currentDate"></p>
+          <h2 id="pageHeading">Your Dashboard</h2>
+        </div>
+
+<div class="profile">
+  <div class="profile-avatar" id="profileAvatar">?</div>
+  <span id="profileName">Guest</span>
+  <button class="profile-switch" id="profileSwitch" type="button">
+    Switch
+  </button>
+</div>
+      </header>
+
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="dashboard">
+
+        <div class="welcome-section">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL SPACE</p>
+            <h1>How are you feeling<br>today?</h1>
+            <p class="welcome-description">
+              Take a moment for yourself. Your feelings matter.
+            </p>
+          </div>
+
+          <div class="welcome-decoration">✦</div>
+        </div>
+
+
+        <!-- QUICK STATS -->
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span class="stat-icon">📖</span>
+            <p>Total Entries</p>
+            <h2 id="totalEntries">0</h2>
+            <small>Your emotional journey</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon">📅</span>
+            <p>This Week</p>
+            <h2 id="weeklyEntries">0</h2>
+            <small>Entries in the last 7 days</small>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon">💭</span>
+            <p>Most Frequent Mood</p>
+            <h2 id="topMood">—</h2>
+            <small>Your most common feeling</small>
+          </article>
+
+        </div>
+
+
+        <!-- MOOD SELECTION -->
+        <section class="content-card mood-section">
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MOOD CHECK-IN</p>
+              <h2>What describes your mood?</h2>
+              <p>Choose the emotion that feels closest to you.</p>
+            </div>
+          </div>
+
+          <div class="mood-categories" id="moodCategories">
+            <!-- Categories generated using JavaScript -->
+          </div>
+          
+ <div class="mood-search">
+  <span>⌕</span>
+  <input
+    type="search"
+    id="moodSearch"
+    placeholder="Search how you're feeling..."
+    aria-label="Search moods"
+  >
+</div>         
+
+          <div class="mood-grid" id="moodGrid">
+            <!-- Mood options generated using JavaScript -->
+          </div>
+
+          <div class="custom-mood-area">
+            <label for="customMood">Can't find your emotion?</label>
+
+            <div class="custom-mood-input">
+              <input
+                type="text"
+                id="customMood"
+                placeholder="Describe how you feel..."
+                maxlength="40"
+              >
+
+              <button id="addCustomMood">Add mood</button>
+            </div>
+          </div>
+
+          <div class="selected-mood-message" id="selectedMoodMessage">
+            Select a mood to continue.
+          </div>
+
+        </section>
+
+
+        <!-- MOOD DETAILS -->
+        <section class="content-card mood-details" id="moodDetails">
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR CHECK-IN</p>
+              <h2>Tell us a little more</h2>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>How intense is this feeling?</label>
+
+            <div class="intensity-options" id="intensityOptions">
+              <button class="intensity-option" data-intensity="1">
+                <span>🌱</span>
+                <small>Mild</small>
+              </button>
+
+              <button class="intensity-option active" data-intensity="2">
+                <span>🌿</span>
+                <small>Moderate</small>
+              </button>
+
+              <button class="intensity-option" data-intensity="3">
+                <span>🌳</span>
+                <small>Strong</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="moodNotes">What's on your mind?</label>
+
+            <textarea
+              id="moodNotes"
+              rows="4"
+              maxlength="1000"
+              placeholder="Write freely. This space is yours..."
+            ></textarea>
+
+            <small class="input-hint">Your journal stays in this browser.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="entryDate">Date</label>
+            <input type="date" id="entryDate">
+          </div>
+
+
+          <!-- QURANIC REMINDER -->
+          <section class="quran-card" id="quranCard">
+
+            <div class="quran-card-top">
+              <span class="quran-icon">☾</span>
+
+              <div>
+                <p class="eyebrow">A MOMENT OF REFLECTION</p>
+                <h3>A reminder for your heart</h3>
+              </div>
+            </div>
+
+            <p class="quran-intro" id="quranIntro">
+              A thoughtful reminder for your day.
+            </p>
+
+            <div class="quran-verse" id="quranArabic" lang="ar" dir="rtl">
+              Select a mood to discover a reminder.
+            </div>
+
+            <p class="quran-translation" id="quranEnglish">
+              Your Quranic reminder will appear here.
+            </p>
+
+            <p class="quran-reference" id="quranReference">
+              Quranic reference
+            </p>
+
+            <div class="quran-reflection" id="quranReflection">
+              <strong>Reflect</strong>
+              <p>A moment to pause and reflect on the message.</p>
+            </div>
+
+            <p class="quran-source-note">
+              Quranic text and translation will be presented with their
+              verified source references.
+            </p>
+
+          </section>
+
+
+          <button class="primary-button" id="saveMood">
+            Save Mood Entry →
+          </button>
+
+        </section>
+
+
+        <!-- RECENT ENTRIES -->
+        <section class="content-card">
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR JOURNEY</p>
+              <h2>Recent entries</h2>
+            </div>
+
+            <button class="text-button" data-go="history">
+              View all →
+            </button>
+          </div>
+
+          <div id="recentEntries" class="entries-list">
+            <div class="empty-state">
+              <span>📝</span>
+              <p>Your mood journey starts here.</p>
+            </div>
+          </div>
+
+        </section>
+
+      </section>
+
+
+      <!-- JOURNAL PAGE -->
+      <section class="page" id="journal">
+
+        <div class="page-intro">
+          <p class="eyebrow">YOUR PERSONAL JOURNAL</p>
+          <h1>Mood Journal</h1>
+          <p>Understand your feelings, one entry at a time.</p>
+        </div>
+
+        <div class="content-card">
+          <h2>Your saved entries</h2>
+          <div id="journalEntries" class="entries-list"></div>
+        </div>
+
+      </section>
+
+
+      <!-- HISTORY PAGE -->
+      <section class="page" id="history">
+
+        <div class="page-intro">
+          <p class="eyebrow">LOOK BACK</p>
+          <h1>Mood History</h1>
+          <p>Every entry tells a part of your story.</p>
+        </div>
+
+        <div class="content-card">
+
+          <div class="history-controls">
+
+            <select id="historyFilter">
+              <option value="all">All entries</option>
+              <option value="week">Last 7 days</option>
+              <option value="month">Last 30 days</option>
+            </select>
+
+            <input type="text" id="historySearch"
+              placeholder="Search your notes...">
+
+          </div>
+
+          <div id="historyEntries" class="entries-list"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ANALYTICS PAGE -->
+      <section class="page" id="analytics">
+
+        <div class="page-intro">
+          <p class="eyebrow">UNDERSTAND YOUR PATTERNS</p>
+          <h1>Your Analytics</h1>
+          <p>Discover patterns in your emotional journey.</p>
+        </div>
+
+        <div class="analytics-grid">
+
+          <div class="content-card">
+            <h2>Mood distribution</h2>
+            <div id="moodDistribution" class="chart-container">
+              <p class="empty-chart">Your mood statistics will appear here.</p>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h2>Last 7 days</h2>
+            <div id="weeklyChart" class="chart-container">
+              <p class="empty-chart">Your weekly activity will appear here.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- FOOTER -->
+      <footer class="main-footer">
+        <p>Take care of your heart. Every day is a new beginning. 🤍</p>
+        <small>Daily Mood Tracker · Your personal emotional space</small>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <!-- ENTRY DETAIL MODAL -->
+  <div class="modal-overlay" id="entryModal">
+
+    <div class="modal-card">
+
+      <button class="modal-close" id="closeEntryModal">×</button>
+
+      <div id="entryModalContent"></div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

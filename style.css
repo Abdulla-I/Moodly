@@ -1,0 +1,2423 @@
+
+/* =========================================
+   DAILY MOOD TRACKER 2.0
+   Premium Responsive Design
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+:root {
+  --bg: #10101c;
+  --sidebar: #151523;
+  --surface: #1b1b2b;
+  --surface-hover: #242438;
+  --surface-soft: #202034;
+
+  --text: #f3f1fa;
+  --muted: #9998ad;
+  --border: rgba(255,255,255,0.08);
+
+  --primary: #9b7bff;
+  --primary-dark: #8060eb;
+  --secondary: #ed8db9;
+
+  --gradient: linear-gradient(135deg, #8b5cf6, #ec4899);
+
+  --success: #70c9a0;
+  --danger: #ed8585;
+
+  --shadow: 0 12px 35px rgba(0,0,0,0.18);
+
+  --radius: 18px;
+}
+
+body.light-theme {
+  --bg: #f5f4fa;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f4f0ff;
+  --surface-soft: #f5f3fb;
+
+  --text: #27243b;
+  --muted: #858196;
+  --border: rgba(35,30,65,0.09);
+
+  --primary: #8058e8;
+  --primary-dark: #6b45d2;
+  --secondary: #dc70a6;
+
+  --shadow: 0 10px 30px rgba(48,35,90,0.07);
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   APP LAYOUT
+========================================= */
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+
+  padding: 30px 20px;
+
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 100;
+
+  transition: background 0.3s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: var(--gradient);
+
+  display: grid;
+  place-items: center;
+
+  color: white;
+  font-size: 24px;
+  box-shadow: 0 6px 18px rgba(139,92,246,0.25);
+}
+
+.brand h2 {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+
+.brand h2 span {
+  color: var(--secondary);
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.nav-label,
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: var(--primary);
+}
+
+.nav-label {
+  margin: 0 0 17px 12px;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.nav-link {
+  width: 100%;
+  border: none;
+  background: transparent;
+
+  padding: 14px 15px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  color: var(--muted);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: all 0.25s ease;
+}
+
+.nav-link span {
+  font-size: 20px;
+  width: 23px;
+  text-align: center;
+}
+
+.nav-link:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.nav-link.active {
+  color: white;
+  background: var(--gradient);
+  box-shadow: 0 6px 20px rgba(139,92,246,0.2);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-reminder {
+  padding: 17px;
+  border-radius: 15px;
+
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+
+  margin-bottom: 22px;
+}
+
+.sidebar-reminder span {
+  font-size: 22px;
+}
+
+.sidebar-reminder p {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.theme-toggle {
+  width: 100%;
+  padding: 12px 14px;
+
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+}
+
+#themeIcon {
+  font-size: 18px;
+}
+
+.sidebar-footer {
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 25px;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px 45px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.topbar-date {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.topbar h2 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+
+  background: var(--gradient);
+  color: white;
+
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+
+/* =========================================
+   PAGE MANAGEMENT
+========================================= */
+
+.page {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   WELCOME SECTION
+========================================= */
+
+.welcome-section {
+  min-height: 225px;
+
+  padding: 37px 40px;
+  margin-bottom: 25px;
+
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(236,72,153,0.25), transparent 35%),
+    linear-gradient(120deg, #49318a, #713e8c, #9c4f91);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  overflow: hidden;
+  position: relative;
+}
+
+.welcome-section .eyebrow {
+  color: #e7d8ff;
+}
+
+.welcome-section h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+  color: white;
+  margin: 12px 0;
+}
+
+.welcome-description {
+  color: rgba(255,255,255,0.75);
+  font-size: 13px;
+}
+
+.welcome-decoration {
+  font-size: 150px;
+  color: rgba(255,255,255,0.15);
+  transform: rotate(20deg);
+  padding-right: 25px;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  padding: 23px;
+  border-radius: var(--radius);
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+
+  transition: transform 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-icon {
+  font-size: 23px;
+}
+
+.stat-card p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.stat-card h2 {
+  font-size: 27px;
+  margin: 5px 0;
+}
+
+.stat-card small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+
+/* =========================================
+   CONTENT CARDS
+========================================= */
+
+.content-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  padding: 27px;
+  margin-bottom: 24px;
+
+  box-shadow: var(--shadow);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  margin: 7px 0;
+}
+
+.section-heading p:not(.eyebrow) {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.text-button {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   MOOD CATEGORIES
+========================================= */
+
+.mood-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.category-button {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+
+  color: var(--muted);
+  padding: 9px 15px;
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.category-button:hover,
+.category-button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+
+/* =========================================
+   MOOD GRID
+========================================= */
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.mood-option {
+  min-width: 0;
+  min-height: 110px;
+
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+
+  padding: 15px 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: var(--text);
+
+  transition: all 0.2s ease;
+}
+
+.mood-option:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  background: var(--surface-hover);
+}
+
+.mood-option.selected {
+  border: 2px solid var(--primary);
+  background: rgba(139,92,246,0.12);
+  box-shadow: 0 5px 18px rgba(139,92,246,0.1);
+}
+
+.mood-option .mood-emoji {
+  font-size: 29px;
+}
+
+.mood-option .mood-name {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   CUSTOM MOOD
+========================================= */
+
+.custom-mood-area {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.custom-mood-area label,
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.custom-mood-input {
+  display: flex;
+  gap: 10px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px 15px;
+
+  color: var(--text);
+  background: var(--surface-soft);
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  font-size: 12px;
+  outline: none;
+
+  transition: border 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.custom-mood-input button {
+  flex-shrink: 0;
+  border: none;
+  padding: 0 20px;
+
+  color: white;
+  background: var(--primary);
+
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.selected-mood-message {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 17px;
+}
+
+
+/* =========================================
+   MOOD DETAILS
+========================================= */
+
+.mood-details {
+  scroll-margin-top: 25px;
+}
+
+.form-group {
+  margin-bottom: 23px;
+}
+
+.intensity-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.intensity-option {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  padding: 14px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--text);
+  transition: 0.2s ease;
+}
+
+.intensity-option span {
+  font-size: 22px;
+}
+
+.intensity-option small {
+  font-size: 10px;
+}
+
+.intensity-option.active {
+  border-color: var(--primary);
+  background: rgba(139,92,246,0.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 105px;
+  line-height: 1.7;
+}
+
+.input-hint {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+
+/* =========================================
+   QURANIC REMINDER
+========================================= */
+
+.quran-card {
+  margin: 30px 0;
+  padding: 27px;
+
+  border: 1px solid rgba(183,151,112,0.28);
+  border-radius: 18px;
+
+  background:
+    radial-gradient(circle at 100% 0%, rgba(190,157,106,0.12), transparent 40%),
+    linear-gradient(135deg, rgba(34,67,58,0.45), rgba(29,40,42,0.65));
+
+  overflow: hidden;
+}
+
+body.light-theme .quran-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(190,157,106,0.15), transparent 40%),
+    linear-gradient(135deg, #edf4ec, #f8f3e9);
+  border-color: rgba(125,144,107,0.25);
+}
+
+.quran-card-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.quran-icon {
+  width: 43px;
+  height: 43px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 13px;
+  background: rgba(192,161,112,0.17);
+
+  font-size: 23px;
+}
+
+.quran-card .eyebrow {
+  color: #c6a77b;
+}
+
+.quran-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  margin-top: 5px;
+}
+
+.quran-intro {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.quran-verse {
+  color: #dfc49b;
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 2;
+  text-align: center;
+
+  padding: 15px 5px;
+  overflow-wrap: anywhere;
+}
+
+body.light-theme .quran-verse {
+  color: #476b53;
+}
+
+.quran-translation {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.7;
+
+  text-align: center;
+  margin: 15px 0;
+}
+
+.quran-reference {
+  color: #c6a77b;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.quran-reflection {
+  padding: 17px;
+  border-radius: 12px;
+
+  background: rgba(190,157,106,0.09);
+  border-left: 3px solid #b99b71;
+}
+
+.quran-reflection strong {
+  color: #c6a77b;
+  font-size: 11px;
+}
+
+.quran-reflection p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 7px;
+}
+
+.quran-source-note {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+
+/* =========================================
+   PRIMARY BUTTON
+========================================= */
+
+.primary-button {
+  width: 100%;
+  border: none;
+  padding: 16px;
+
+  background: var(--gradient);
+  color: white;
+
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+
+  box-shadow: 0 7px 20px rgba(139,92,246,0.2);
+  transition: 0.2s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(139,92,246,0.3);
+}
+
+
+/* =========================================
+   ENTRIES
+========================================= */
+
+.entries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.entry-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 15px;
+
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 13px;
+
+  transition: 0.2s ease;
+}
+
+.entry-item:hover {
+  border-color: var(--primary);
+}
+
+.entry-emoji {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 12px;
+  background: var(--surface-hover);
+  font-size: 24px;
+}
+
+.entry-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.entry-info h3 {
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.entry-info p {
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.entry-date {
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.entry-actions button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+}
+
+.entry-actions button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+}
+
+.empty-state span {
+  font-size: 35px;
+}
+
+.empty-state p {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+
+/* =========================================
+   OTHER PAGES
+========================================= */
+
+.page-intro {
+  margin-bottom: 28px;
+}
+
+.page-intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  margin: 9px 0;
+}
+
+.page-intro > p:last-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.history-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.history-controls select {
+  max-width: 170px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.analytics-grid .content-card {
+  min-width: 0;
+}
+
+.analytics-grid h2 {
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+.chart-container {
+  min-height: 230px;
+}
+
+.empty-chart {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 50px 10px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.main-footer {
+  text-align: center;
+  padding: 35px 10px 15px;
+  color: var(--muted);
+}
+
+.main-footer p {
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.main-footer small {
+  font-size: 10px;
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 500;
+
+  background: var(--surface);
+  color: var(--text);
+
+  padding: 14px 20px;
+  border-radius: 12px;
+
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+
+  font-size: 12px;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px);
+
+  transition: 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(5px);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+
+  padding: 30px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--muted);
+  font-size: 26px;
+}
+
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .main-content {
+    padding: 25px;
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+  .sidebar {
+    position: fixed;
+    left: -270px;
+    top: 0;
+
+    width: 255px;
+    min-width: 255px;
+
+    box-shadow: var(--shadow);
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 20px 15px;
+  }
+
+  .topbar {
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .mobile-menu {
+    display: block;
+    width: 39px;
+    height: 39px;
+
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  .topbar h2 {
+    font-size: 17px;
+  }
+
+  .profile {
+    gap: 7px;
+  }
+
+  .profile > span {
+    display: none;
+  }
+
+  .welcome-section {
+    min-height: 200px;
+    padding: 27px 23px;
+  }
+
+  .welcome-decoration {
+    font-size: 85px;
+    padding: 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card:last-child {
+    grid-column: span 2;
+  }
+
+  .content-card {
+    padding: 20px 15px;
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .mood-option {
+    min-height: 95px;
+    padding: 10px 5px;
+  }
+
+  .mood-option .mood-emoji {
+    font-size: 25px;
+  }
+
+  .mood-option .mood-name {
+    font-size: 10px;
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-controls {
+    flex-direction: column;
+  }
+
+  .history-controls select {
+    max-width: none;
+  }
+
+  .entry-date {
+    display: none;
+  }
+
+  .quran-card {
+    padding: 20px 15px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE: SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .main-content {
+    padding: 15px 11px;
+  }
+
+  .welcome-section h1 {
+    font-size: 29px;
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mood-categories {
+    gap: 6px;
+  }
+
+  .category-button {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .intensity-options {
+    gap: 7px;
+  }
+
+  .intensity-option {
+    padding: 11px 5px;
+  }
+
+  .custom-mood-input {
+    flex-direction: column;
+  }
+
+  .custom-mood-input button {
+    padding: 13px;
+  }
+
+}
+
+
+/* =========================================
+   NEW MINIMAL BLUE-PURPLE DESIGN
+========================================= */
+
+:root {
+  --bg: #0e1525;
+  --sidebar: #111a2b;
+  --surface: #172238;
+  --surface-hover: #202e47;
+  --surface-soft: #1c2940;
+
+  --text: #edf1ff;
+  --muted: #9aa9c3;
+  --border: rgba(160,180,220,0.12);
+
+  --primary: #8297f5;
+  --primary-dark: #667eea;
+  --secondary: #a397f5;
+
+  --gradient: linear-gradient(135deg, #617fe8, #8b7ce5);
+
+  --shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+body.light-theme {
+  --bg: #f4f6fc;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #eef1ff;
+  --surface-soft: #f0f3fa;
+
+  --text: #26324b;
+  --muted: #7d8ba5;
+  --border: rgba(70,90,140,0.12);
+
+  --primary: #6178dc;
+  --primary-dark: #4f67c8;
+  --secondary: #8175d9;
+
+  --gradient: linear-gradient(135deg, #6178dc, #8878d9);
+
+  --shadow: 0 8px 25px rgba(50,70,120,0.06);
+}
+
+
+/* Remove excessive gradients */
+
+.welcome-section {
+  background: linear-gradient(120deg, #354d83, #5367a5);
+}
+
+body.light-theme .welcome-section {
+  background: linear-gradient(120deg, #536eae, #788bd0);
+}
+
+.brand-icon {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.nav-link.active {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.primary-button {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.primary-button:hover {
+  background: var(--primary-dark);
+  box-shadow: none;
+}
+
+.category-button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+
+/* Mood search */
+
+.mood-search {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.mood-search > span {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.mood-search input {
+  padding-left: 43px;
+  background: var(--surface-soft);
+  border-radius: 12px;
+}
+
+
+/* Cleaner mood cards */
+
+.mood-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mood-option {
+  min-height: 100px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.mood-option:hover {
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.mood-option.selected {
+  border: 2px solid var(--primary);
+  background: rgba(100,125,220,0.12);
+  box-shadow: none;
+}
+
+
+/* Quran card follows the blue-purple theme */
+
+.quran-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+body.light-theme .quran-card {
+  background: #f0f3fa;
+  border-color: var(--border);
+}
+
+.quran-card .eyebrow,
+.quran-reference,
+.quran-reflection strong {
+  color: var(--primary);
+}
+
+.quran-icon {
+  background: rgba(110,135,220,0.12);
+}
+
+.quran-verse {
+  color: #aebdff;
+}
+
+body.light-theme .quran-verse {
+  color: #5268b6;
+}
+
+.quran-reflection {
+  background: rgba(110,135,220,0.08);
+  border-left-color: var(--primary);
+}
+
+
+/* Responsive mood grid */
+
+@media (max-width: 760px) {
+  .mood-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .mood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+
+/* =========================================
+   MOODLY — FOREST & IVORY DESIGN
+   Final theme overrides
+   Keeps the existing layout and interactions.
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #111B16;
+  --sidebar: #17251E;
+  --surface: #1D2C24;
+  --surface-hover: #293B31;
+  --surface-soft: #223329;
+
+  --text: #F1F0E8;
+  --muted: #A7B1A8;
+  --border: rgba(226, 225, 207, 0.11);
+
+  --primary: #78977F;
+  --primary-dark: #607D68;
+  --secondary: #C5A45D;
+
+  --gradient: linear-gradient(135deg, #294637, #456A50);
+
+  --success: #8DB89A;
+  --danger: #D98E83;
+
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.20);
+}
+
+body.light-theme {
+  color-scheme: light;
+
+  --bg: #F5F2E9;
+  --sidebar: #FBFAF5;
+  --surface: #FFFEFA;
+  --surface-hover: #EEF0E7;
+  --surface-soft: #F0F0E7;
+
+  --text: #252B29;
+  --muted: #737D75;
+  --border: rgba(37, 55, 43, 0.12);
+
+  --primary: #55765E;
+  --primary-dark: #3F6049;
+  --secondary: #A98743;
+
+  --gradient: linear-gradient(135deg, #365B43, #64816A);
+
+  --success: #477A55;
+  --danger: #B65E55;
+
+  --shadow: 0 9px 26px rgba(45, 58, 45, 0.07);
+}
+
+/* Brand and navigation */
+
+.brand-icon {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.brand h2 span {
+  color: var(--secondary);
+}
+
+.nav-label,
+.eyebrow {
+  color: var(--secondary);
+}
+
+.nav-link.active {
+  color: #FFFFFF;
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.nav-link.active:hover {
+  background: var(--primary-dark);
+}
+
+.theme-toggle:hover,
+.nav-link:hover {
+  background: var(--surface-hover);
+}
+
+/* Welcome banner */
+
+.welcome-section {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(197, 164, 93, 0.16), transparent 34%),
+    linear-gradient(120deg, #1B3528, #315640 62%, #45694D);
+}
+
+body.light-theme .welcome-section {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(220, 190, 125, 0.22), transparent 34%),
+    linear-gradient(120deg, #355A41, #55765B);
+}
+
+.welcome-section .eyebrow {
+  color: #E0C98F;
+}
+
+.welcome-decoration {
+  color: rgba(245, 242, 233, 0.13);
+}
+
+/* Buttons and selected controls */
+
+.primary-button,
+.custom-mood-input button {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.primary-button:hover,
+.custom-mood-input button:hover {
+  background: var(--primary-dark);
+  box-shadow: none;
+}
+
+.category-button:hover,
+.category-button.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.mood-option:hover {
+  border-color: var(--primary);
+}
+
+.mood-option.selected,
+.intensity-option.active {
+  border-color: var(--primary);
+  background: rgba(120, 151, 127, 0.15);
+  box-shadow: none;
+}
+
+body.light-theme .mood-option.selected,
+body.light-theme .intensity-option.active {
+  background: rgba(85, 118, 94, 0.10);
+}
+
+/* Focus states */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-color: var(--secondary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+}
+
+/* Qur'anic reminder — restrained gold accents */
+
+.quran-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(197, 164, 93, 0.13), transparent 42%),
+    linear-gradient(135deg, #1B3327, #22372D);
+  border: 1px solid rgba(197, 164, 93, 0.34);
+}
+
+body.light-theme .quran-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(197, 164, 93, 0.15), transparent 42%),
+    linear-gradient(135deg, #F0F1E8, #F8F3E8);
+  border-color: rgba(169, 135, 67, 0.28);
+}
+
+.quran-icon {
+  background: rgba(197, 164, 93, 0.16);
+}
+
+.quran-card .eyebrow,
+.quran-reference,
+.quran-reflection strong {
+  color: #D2B875;
+}
+
+body.light-theme .quran-card .eyebrow,
+body.light-theme .quran-reference,
+body.light-theme .quran-reflection strong {
+  color: #927238;
+}
+
+.quran-verse {
+  color: #E2C98E;
+}
+
+body.light-theme .quran-verse {
+  color: #45664D;
+}
+
+.quran-translation {
+  color: var(--text);
+}
+
+.quran-reflection {
+  background: rgba(197, 164, 93, 0.10);
+  border-left-color: #C5A45D;
+}
+
+body.light-theme .quran-reflection {
+  background: rgba(169, 135, 67, 0.09);
+  border-left-color: #A98743;
+}
+
+/* Entry cards and interactive borders */
+
+.entry-item:hover,
+.entry-actions button:hover {
+  border-color: var(--primary);
+}
+
+.entry-actions button:hover,
+.text-button {
+  color: var(--primary);
+}
+
+.entry-emoji {
+  background: var(--surface-hover);
+}
+
+/* Cards */
+
+.stat-card,
+.content-card,
+.modal-card {
+  box-shadow: var(--shadow);
+}
+
+/* Scrollbars — subtle and theme-aware */
+
+* {
+  scrollbar-color: var(--primary) var(--surface-soft);
+  scrollbar-width: thin;
+}
+
+/* Mobile polish */
+
+@media (max-width: 760px) {
+  .welcome-section {
+    background:
+      radial-gradient(circle at 90% 15%, rgba(197, 164, 93, 0.14), transparent 38%),
+      linear-gradient(120deg, #1B3528, #3D6248);
+  }
+
+  body.light-theme .welcome-section {
+    background:
+      radial-gradient(circle at 90% 15%, rgba(220, 190, 125, 0.20), transparent 38%),
+      linear-gradient(120deg, #355A41, #55765B);
+  }
+}
+
+
+
+/* =========================================
+   MOODLY — SOFT SAGE & PARCHMENT LIGHT THEME
+   Dark theme remains unchanged
+========================================= */
+
+body.light-theme {
+    --bg: #E9E7DC;
+    --sidebar: #E1E4D9;
+
+    --surface: #F0EFE5;
+    --surface-hover: #E4E8DC;
+    --surface-soft: #E7E9DE;
+
+    --text: #29362E;
+    --muted: #707A70;
+
+    --border: rgba(48, 66, 52, 0.14);
+
+    --primary: #55765E;
+    --primary-dark: #405F49;
+
+    --secondary: #987B43;
+
+    --gradient: linear-gradient(
+        135deg,
+        #365B43,
+        #64816A
+    );
+
+    --success: #477A55;
+    --danger: #B65E55;
+
+    --shadow: 0 8px 24px rgba(53, 65, 48, 0.06);
+}
+
+/* Main background */
+body.light-theme {
+    background: #E9E7DC;
+    color: #29362E;
+}
+
+/* Sidebar */
+body.light-theme .sidebar {
+    background: #E1E4D9;
+    border-color: rgba(48, 66, 52, 0.12);
+}
+
+/* Main content cards */
+body.light-theme .content-card,
+body.light-theme .stat-card,
+body.light-theme .modal-card {
+    background: #F0EFE5;
+    border-color: rgba(48, 66, 52, 0.12);
+}
+
+/* Welcome section */
+body.light-theme .welcome-section {
+    background: linear-gradient(
+        135deg,
+        #365B43,
+        #64816A
+    );
+    color: #F5F2E9;
+}
+
+/* Navigation */
+body.light-theme .nav-item:hover,
+body.light-theme .nav-item.active {
+    background: #D5DED1;
+    color: #365B43;
+}
+
+/* Buttons */
+body.light-theme .btn-primary {
+    background: #55765E;
+    color: #F5F2E9;
+}
+
+body.light-theme .btn-primary:hover {
+    background: #405F49;
+}
+
+/* Mood options */
+body.light-theme .mood-option {
+    background: #E7E9DE;
+    border-color: rgba(48, 66, 52, 0.12);
+}
+
+body.light-theme .mood-option:hover {
+    background: #DDE5D9;
+}
+
+body.light-theme .mood-option.selected {
+    background: #D5E1D3;
+    border-color: #55765E;
+}
+
+/* Inputs and text areas */
+body.light-theme input,
+body.light-theme textarea,
+body.light-theme select {
+    background: #E7E9DE;
+    color: #29362E;
+    border-color: rgba(48, 66, 52, 0.18);
+}
+
+body.light-theme input::placeholder,
+body.light-theme textarea::placeholder {
+    color: #858D82;
+}
+
+/* Journal entries */
+body.light-theme .entry-item {
+    background: #E7E9DE;
+    border-color: rgba(48, 66, 52, 0.12);
+}
+
+/* Quran reminder card */
+body.light-theme .quran-card {
+    background: #E8E5D6;
+    border-color: rgba(152, 123, 67, 0.35);
+}
+
+body.light-theme .quran-card h3,
+body.light-theme .quran-card .quran-reference {
+    color: #80652F;
+}
+
+body.light-theme .quran-card .arabic-text {
+    color: #29362E;
+}
+
+body.light-theme .quran-card .quran-reflection {
+    background: rgba(152, 123, 67, 0.09);
+    color: #536052;
+}
+
+/* Hover surfaces */
+body.light-theme .stat-card:hover,
+body.light-theme .content-card:hover {
+    background: #F0EFE5;
+}
+
+/* Dividers */
+body.light-theme hr {
+    border-color: rgba(48, 66, 52, 0.12);
+}
+
+
+/* =========================================
+   MOODLY — ANALYTICS CHART FIX
+========================================= */
+
+/* Mood distribution */
+.bar-row {
+    margin-bottom: 22px;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.bar-label strong {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--surface-hover);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    border-radius: 20px;
+    min-width: 4px;
+    transition: width 0.5s ease;
+}
+
+/* Weekly activity chart */
+.week-chart {
+    min-height: 210px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 15px 5px 5px;
+}
+
+.week-day {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    height: 190px;
+}
+
+.week-day small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.week-bar {
+    width: min(100%, 32px);
+    min-height: 4px;
+    background: var(--primary);
+    border-radius: 8px 8px 3px 3px;
+    transition: height 0.4s ease;
+}
+
+.week-day:hover .week-bar {
+    background: var(--secondary);
+}
+
+/* Analytics empty state */
+.chart-container .empty-chart,
+.chart-container > .muted {
+    color: var(--muted);
+    text-align: center;
+    padding: 45px 10px;
+    font-size: 12px;
+}
+
+/* Responsive charts */
+@media (max-width: 760px) {
+    .week-chart {
+        gap: 7px;
+    }
+
+    .week-day small {
+        font-size: 10px;
+    }
+
+    .week-bar {
+        width: min(100%, 25px);
+    }
+}
+
+
+
+/* =========================================
+   MOODLY — DESKTOP SIDEBAR FINAL FIX
+========================================= */
+
+@media (min-width: 761px) {
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 255px;
+        min-width: 255px;
+
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+
+        overflow: hidden;
+        z-index: 100;
+
+        padding: clamp(14px, 3vh, 30px) 20px;
+    }
+
+    .main-content {
+        margin-left: 255px;
+        margin-right: 0;
+        width: calc(100% - 255px);
+        max-width: none;
+    }
+
+    /* Compact sidebar spacing */
+
+    .brand {
+        margin-bottom: clamp(18px, 4vh, 38px);
+    }
+
+    .nav-label {
+        margin-bottom: clamp(8px, 1.5vh, 17px);
+    }
+
+    .navigation {
+        gap: clamp(5px, 1vh, 9px);
+    }
+
+    .nav-link {
+        padding: clamp(9px, 1.5vh, 14px) 12px;
+    }
+
+    .sidebar-bottom {
+        margin-top: auto;
+        flex-shrink: 0;
+    }
+
+    .sidebar-reminder {
+        padding: clamp(10px, 1.5vh, 17px);
+        margin-bottom: clamp(10px, 1.8vh, 22px);
+    }
+
+    .sidebar-footer {
+        margin-top: clamp(10px, 2vh, 20px);
+    }
+}
+
+/* Keep mobile sidebar behavior unchanged */
+
+@media (max-width: 760px) {
+    .sidebar {
+        position: fixed;
+    }
+}
+
+
+
+/* =========================================
+   MOODLY — JOURNAL & HISTORY REDESIGN
+========================================= */
+
+/* JOURNAL: spacious, reflective entry cards */
+
+#journal .content-card > h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 24px;
+}
+
+#journalEntries {
+    gap: 20px;
+}
+
+#journalEntries .entry-item {
+    align-items: flex-start;
+    padding: 22px;
+    border-radius: 16px;
+    border-left: 3px solid var(--primary);
+    gap: 16px;
+}
+
+#journalEntries .entry-emoji {
+    width: 52px;
+    height: 52px;
+    font-size: 27px;
+    border-radius: 15px;
+}
+
+#journalEntries .entry-info {
+    padding-top: 3px;
+}
+
+#journalEntries .entry-info h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+#journalEntries .entry-info p {
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+#journalEntries .entry-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+
+/* HISTORY: compact, easy-to-scan archive */
+
+#history .content-card {
+    padding: 24px;
+}
+
+#history .history-controls {
+    align-items: center;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+#historyEntries {
+    gap: 9px;
+}
+
+#historyEntries .entry-item {
+    padding: 12px 14px;
+    border-radius: 11px;
+    gap: 12px;
+}
+
+#historyEntries .entry-emoji {
+    width: 39px;
+    height: 39px;
+    font-size: 21px;
+    border-radius: 10px;
+}
+
+#historyEntries .entry-info h3 {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+#historyEntries .entry-info p {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+#historyEntries .entry-actions button {
+    padding: 6px 8px;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   LIGHT THEME — VIEW ENTRY MODAL
+   Dark theme remains untouched
+========================================= */
+
+body.light-theme .modal-overlay {
+    background: rgba(28, 39, 31, 0.48);
+}
+
+body.light-theme .modal-card {
+    background: #F0EFE5;
+    border: 1px solid rgba(48, 66, 52, 0.16);
+    box-shadow: 0 20px 55px rgba(38, 49, 38, 0.18);
+}
+
+body.light-theme .modal-close {
+    color: #667568;
+}
+
+body.light-theme #entryModalContent > .eyebrow {
+    color: #987B43;
+    margin-bottom: 12px;
+}
+
+body.light-theme #entryModalContent > h2 {
+    color: #304C38;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 8px 35px 10px 0;
+}
+
+body.light-theme #entryModalContent > .muted {
+    color: #737D75;
+    font-size: 11px;
+    margin-bottom: 27px;
+}
+
+body.light-theme #entryModalContent > h3 {
+    color: #405F49;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+body.light-theme #entryModalContent > p:not(.eyebrow):not(.muted) {
+    color: #455349;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+body.light-theme .modal-card .quran-card {
+    background: #E8E5D6;
+    border: 1px solid rgba(152, 123, 67, 0.3);
+    margin-top: 25px;
+}
+
+body.light-theme .modal-card .quran-verse {
+    color: #45664D;
+    line-height: 2;
+}
+
+body.light-theme .modal-card .quran-translation {
+    color: #35483A;
+    line-height: 1.8;
+}
+
+body.light-theme .modal-card .quran-reference {
+    color: #80652F;
+}
+
+body.light-theme .modal-card .quran-source-link {
+    display: inline-block;
+    color: #55765E;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+body.light-theme .modal-card .quran-source-link:hover {
+    color: #405F49;
+    text-decoration: underline;
+}
+
+
+/* MOBILE SPACING */
+
+
+@media (max-width: 760px) {
+    #journalEntries .entry-item {
+        padding: 15px;
+        gap: 11px;
+        flex-wrap: wrap;
+    }
+
+    #journalEntries .entry-info {
+        flex: 1 1 calc(100% - 65px);
+        min-width: 0;
+    }
+
+    #journalEntries .entry-info p {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    #journalEntries .entry-actions {
+        width: auto;
+        margin-left: 63px;
+        padding-left: 0;
+        justify-content: flex-start;
+    }
+}
+
+    #history .content-card {
+        padding: 18px 13px;
+    }
+
+    #historyEntries .entry-item {
+        flex-wrap: wrap;
+    }
+
+    #historyEntries .entry-actions {
+        width: 100%;
+        padding-left: 49px;
+    }
+
+    .modal-card {
+        padding: 24px 18px;
+    }
+}
+
+
+/* =========================================
+   MOODLY — DARK THEME VIEW ENTRY MODAL
+   Same spacing as light theme
+========================================= */
+
+body:not(.light-theme) .modal-overlay {
+    background: rgba(0, 0, 0, 0.72);
+}
+
+body:not(.light-theme) .modal-card {
+    background: #1D2C24;
+    border: 1px solid rgba(226, 225, 207, 0.13);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+}
+
+body:not(.light-theme) .modal-close {
+    color: #A7B1A8;
+}
+
+body:not(.light-theme) #entryModalContent > .eyebrow {
+    color: #C5A45D;
+    margin-bottom: 12px;
+}
+
+body:not(.light-theme) #entryModalContent > h2 {
+    color: #F1F0E8;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 8px 35px 10px 0;
+}
+
+body:not(.light-theme) #entryModalContent > .muted {
+    color: #A7B1A8;
+    font-size: 11px;
+    margin-bottom: 27px;
+}
+
+body:not(.light-theme) #entryModalContent > h3 {
+    color: #C5A45D;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+body:not(.light-theme) #entryModalContent > p:not(.eyebrow):not(.muted) {
+    color: #D8DED7;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+body:not(.light-theme) .modal-card .quran-card {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(197, 164, 93, 0.13), transparent 42%),
+        linear-gradient(135deg, #1B3327, #22372D);
+    border: 1px solid rgba(197, 164, 93, 0.34);
+    margin-top: 25px;
+}
+
+body:not(.light-theme) .modal-card .quran-verse {
+    color: #E2C98E;
+    line-height: 2;
+}
+
+body:not(.light-theme) .modal-card .quran-translation {
+    color: #F1F0E8;
+    line-height: 1.8;
+}
+
+body:not(.light-theme) .modal-card .quran-reference {
+    color: #D2B875;
+}
+
+body:not(.light-theme) .modal-card .quran-source-link {
+    display: inline-block;
+    color: #C5A45D;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+body:not(.light-theme) .modal-card .quran-source-link:hover {
+    color: #E2C98E;
+    text-decoration: underline;
+}
