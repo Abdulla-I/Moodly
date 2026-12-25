@@ -57,3 +57,7 @@ GitHub: [Abdulla-I](https://github.com/Abdulla-I)
 ---
 
 *Built as a personal project to practise frontend web development and JavaScript..*
+
+## Project Status
+
+Initial public release — Moodly 2.0.
